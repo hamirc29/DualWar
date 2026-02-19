@@ -12,6 +12,15 @@ class NetworkManager {
         this.onDataReceived = null;
     }
 
+    generateRoomCode() {
+        const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        let code = '';
+        for (let i = 0; i < 6; i++) {
+            code += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return code;
+    }
+
     init(peerId = null) {
         return new Promise((resolve, reject) => {
             // Using PeerJS public server with Google STUN servers for NAT traversal
@@ -47,11 +56,14 @@ class NetworkManager {
 
     host() {
         this.isHost = true;
-        return this.init();
+        const shortCode = this.generateRoomCode();
+        console.log('Generated room code:', shortCode);
+        return this.init(shortCode);
     }
 
     join(hostId) {
         this.isHost = false;
+        hostId = hostId.toUpperCase();
         console.log('Connecting to host:', hostId);
         return this.init().then(() => {
             const conn = this.peer.connect(hostId, {

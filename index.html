@@ -1,43 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DuelWar | P2P Battle Royale</title>
+    <title>Spectral Tag | Cyber-Horror Multiplayer</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 </head>
+
 <body>
     <div id="app">
         <!-- Main Menu Overlay -->
         <div id="menu-overlay" class="overlay">
             <div class="glass-panel">
-                <h1>DUEL<span>WAR</span></h1>
-                <p class="subtitle">Multiplayer Top-Down Battle Royale</p>
-                
+                <h1>SPECTRAL <span>TAG</span></h1>
+                <p class="subtitle">Asymmetric Stealth Horror</p>
+
                 <div class="menu-actions">
-                    <button id="host-btn" class="primary-btn">Host Game</button>
+                    <button id="host-btn" class="primary-btn">Create Ritual</button>
+                    <button id="how-to-btn" class="secondary-btn">How to Play</button>
                     <div class="divider"><span>OR</span></div>
                     <div class="join-group">
-                        <input type="text" id="join-code" placeholder="Enter Room Code">
-                        <button id="join-btn" class="secondary-btn">Join Game</button>
+                        <input type="text" id="join-code" placeholder="Enter Ritual Code">
+                        <button id="join-btn" class="secondary-btn">Join Ritual</button>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- Instructions Overlay (Hidden initially) -->
+        <div id="instructions-overlay" class="overlay hidden">
+            <div class="glass-panel wide-panel">
+                <h2>THE SACRED TEXTS</h2>
+                <div class="instructions-content">
+                    <div class="role-section">
+                        <h3>Sentinels (Blue)</h3>
+                        <ul>
+                            <li><strong>Objective:</strong> Complete the Ritual to escape.</li>
+                            <li><strong>Shrines:</strong> Stand near 3 Shrines to activate them.</li>
+                            <li><strong>Shards:</strong> Collect Shards and bring them to the Beacon (Center).</li>
+                            <li><strong>Beacon:</strong> Once all Shrines are active, deliver Shards to charge the
+                                Beacon to 100%.</li>
+                            <li><strong>Flashlight:</strong> Click to toggle. It reveals the Glint but drains battery.
+                            </li>
+                            <li><strong>Flare (Q):</strong> Lights up a large area temporarily.</li>
+                        </ul>
+                    </div>
+                    <div class="role-section">
+                        <h3>The Glint (Red)</h3>
+                        <ul>
+                            <li><strong>Objective:</strong> Consume all Sentinels.</li>
+                            <li><strong>Stealth:</strong> You are invisible in the darkness.</li>
+                            <li><strong>Consumption:</strong> Touch Sentinels to drain their sanity.</li>
+                            <li><strong>Leap (Space):</strong> Burst forward to close the gap.</li>
+                            <li><strong>Weakness:</strong> Flashlights and Flares reveal your location.</li>
+                        </ul>
+                    </div>
+                    <div class="controls-section">
+                        <h3>Controls</h3>
+                        <p><strong>WASD:</strong> Move | <strong>Mouse:</strong> Aim | <strong>Click:</strong>
+                            Flashlight | <strong>Space:</strong> Leap | <strong>Q:</strong> Flare</p>
+                    </div>
+                </div>
+                <button id="back-to-menu-btn" class="secondary-btn">Return to Dark</button>
             </div>
         </div>
 
         <!-- Lobby Overlay (Hidden initially) -->
         <div id="lobby-overlay" class="overlay hidden">
             <div class="glass-panel">
-                <h2>Lobby: <span id="room-code-display">----</span></h2>
+                <h2>Ritual: <span id="room-code-display">----</span></h2>
                 <div class="player-list-container">
-                    <h3>Players</h3>
+                    <h3>Sentinels</h3>
                     <ul id="player-list">
                         <!-- Players will be listed here -->
                     </ul>
                 </div>
-                <button id="start-game-btn" class="primary-btn hidden">Start Game</button>
-                <p id="waiting-msg">Waiting for host to start...</p>
+                <button id="start-game-btn" class="primary-btn hidden">Begin Hunt</button>
+                <p id="waiting-msg">Waiting for the Ritual Master...</p>
             </div>
         </div>
 
@@ -47,18 +88,37 @@
         <!-- HUD (Hidden initially) -->
         <div id="hud" class="hidden">
             <div class="player-stats">
-                <div class="health-bar-container">
-                    <div id="health-bar" class="health-bar"></div>
+                <div class="stat-label">Sanity</div>
+                <div class="bar-container sanity-container">
+                    <div id="sanity-bar" class="bar sanity-bar"></div>
                 </div>
-                <div class="weapon-info">
-                    <span id="weapon-name">Pistol</span>
-                    <span id="ammo-count">∞/∞</span>
+
+                <div class="stat-label">Flashlight Battery</div>
+                <div class="bar-container battery-container">
+                    <div id="battery-bar" class="bar battery-bar"></div>
+                </div>
+
+                <div class="objectives-info">
+                    <div id="shard-count">Shards: 0/5</div>
+                    <div id="beacon-progress">Beacon: 0%</div>
                 </div>
             </div>
+            <!-- Ritual Report Overlay (Hidden initially) -->
+            <div id="report-overlay" class="overlay hidden">
+                <div class="glass-panel">
+                    <h2 id="report-title">RITUAL COMPLETE</h2>
+                    <div id="report-stats" class="report-stats">
+                        <!-- Stats will be injected here -->
+                    </div>
+                    <button onclick="location.reload()" class="primary-btn">Begin New Ritual</button>
+                </div>
+            </div>
+
             <div id="kill-feed"></div>
         </div>
     </div>
     <script src="network.js"></script>
     <script src="game.js"></script>
 </body>
+
 </html>
